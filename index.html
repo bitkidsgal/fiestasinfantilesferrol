@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BitKids: Infografía de Cumpleaños STEAM en Ferrol</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 350px;
+            max-height: 400px;
+        }
+        .gradient-bg {
+            background: linear-gradient(135deg, #00AFB9, #0081A7);
+        }
+    </style>
+</head>
+<body class="bg-[#FDFCDC]">
+
+    <header class="gradient-bg text-white text-center p-8 shadow-lg">
+        <h1 class="text-4xl md:text-5xl font-bold mb-2">¿Buscas un Cumpleaños Original en Ferrol?</h1>
+        <p class="text-xl md:text-2xl font-light">¡La Aventura STEAM os espera en BitKids!</p>
+    </header>
+
+    <main class="container mx-auto p-4 md:p-8">
+
+        <section id="problema" class="my-12">
+            <div class="bg-white rounded-xl shadow-2xl p-8 max-w-4xl mx-auto text-center">
+                <h2 class="text-3xl font-bold text-[#F07167] mb-4">¿Cansado de los Cumpleaños de Siempre?</h2>
+                <p class="text-lg text-gray-700 mb-6">Año tras año, las mismas fiestas. Es hora de regalarles una experiencia que recordarán, que despierte su ingenio y que sus amigos nunca olvidarán.</p>
+                <div class="flex flex-col md:flex-row justify-center items-center gap-4 text-gray-600">
+                    <div class="text-center p-4">
+                        <span class="text-4xl">😴</span>
+                        <p class="mt-2 font-semibold">Repetitivos</p>
+                    </div>
+                    <div class="text-5xl font-light text-[#FED9B7]">→</div>
+                    <div class="text-center p-4">
+                        <span class="text-4xl">🤔</span>
+                        <p class="mt-2 font-semibold">Poco Interactivos</p>
+                    </div>
+                    <div class="text-5xl font-light text-[#FED9B7]">→</div>
+                    <div class="text-center p-4">
+                        <span class="text-4xl">🤯</span>
+                        <p class="mt-2 font-semibold">Difíciles de Organizar</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="solucion" class="my-16 text-center">
+             <h2 class="text-3xl font-bold text-[#0081A7] mb-2">La Solución: ¡Una Fiesta de Cumpleaños STEAM!</h2>
+             <p class="text-lg text-gray-700 max-w-3xl mx-auto mb-8">Una celebración única donde la Ciencia, Tecnología, Ingeniería, Arte y Matemáticas se unen para crear la fiesta perfecta. ¡La fórmula es sencilla: Diversión + Aprendizaje!</p>
+        </section>
+
+        <section id="tematicas" class="my-12">
+            <h2 class="text-3xl font-bold text-center text-[#0081A7] mb-8">Elige la Aventura Perfecta</h2>
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-6xl mb-4">🤖</div>
+                    <h3 class="text-2xl font-bold text-[#00AFB9] mb-2">Robótica con LEGO®</h3>
+                    <p class="text-gray-600">Los invitados se convierten en ingenieros, montando y programando sus propios robots para superar desafíos en equipo. Ideal para pequeños inventores.</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300">
+                    <div class="text-6xl mb-4">🎮</div>
+                    <h3 class="text-2xl font-bold text-[#F07167] mb-2">Programación de Videojuegos</h3>
+                    <p class="text-gray-600">Con Scratch, diseñan personajes y escenarios para crear su propio videojuego desde cero. Perfecto para las mentes más creativas.</p>
+                </div>
+                <div class="bg-white rounded-xl shadow-lg p-6 text-center transform hover:scale-105 transition-transform duration-300 md:col-span-2 lg:col-span-1">
+                    <div class="text-6xl mb-4">🧩</div>
+                    <h3 class="text-2xl font-bold text-[#FED9B7] mb-2">Escape Room Digital</h3>
+                    <p class="text-gray-600">Una misión contrarreloj que pone a prueba su ingenio con acertijos y enigmas digitales. La opción ideal para amantes de los retos.</p>
+                </div>
+            </div>
+        </section>
+        
+        <section id="popularidad" class="my-16">
+            <div class="bg-white rounded-xl shadow-2xl p-8 max-w-4xl mx-auto">
+                 <h2 class="text-3xl font-bold text-center text-[#0081A7] mb-4">Las Fiestas Favoritas</h2>
+                 <p class="text-center text-gray-700 mb-8">Aunque todas nuestras fiestas son un éxito, aquí puedes ver cuáles son las más elegidas por nuestros pequeños aventureros. ¡La robótica lidera la diversión!</p>
+                 <div class="chart-container">
+                    <canvas id="popularidadChart"></canvas>
+                 </div>
+            </div>
+        </section>
+
+        <section id="incluido" class="my-12">
+             <h2 class="text-3xl font-bold text-center text-[#0081A7] mb-8">Todo Incluido, ¡Cero Preocupaciones!</h2>
+             <div class="max-w-4xl mx-auto grid grid-cols-1 sm:grid-cols-2 gap-6 text-lg">
+                <div class="bg-white rounded-lg shadow-md p-4 flex items-center"><span class="text-2xl mr-3">🕒</span> 2 horas de actividad temática guiada.</div>
+                <div class="bg-white rounded-lg shadow-md p-4 flex items-center"><span class="text-2xl mr-3">👩‍🏫</span> Monitor/a especializado y todo el material.</div>
+                <div class="bg-white rounded-lg shadow-md p-4 flex items-center"><span class="text-2xl mr-3">🥪</span> Posibilidad de hacer pausa para la merienda/tarta</div>
+                <div class="bg-white rounded-lg shadow-md p-4 flex items-center"><span class="text-2xl mr-3">📧</span> Invitaciones digitales para los amigos.</div>
+                <div class="bg-white rounded-lg shadow-md p-4 flex items-center sm:col-span-2 lg:col-span-1"><span class="text-2xl mr-3">🎁</span> Un detalle especial para el anfitrión/a.</div>
+             </div>
+        </section>
+
+        <section id="porque-bitkids" class="my-16">
+            <h2 class="text-3xl font-bold text-center text-[#0081A7] mb-8">¿Por Qué Elegir BitKids?</h2>
+            <div class="max-w-5xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div class="bg-[#00AFB9] text-white rounded-lg shadow-lg p-6">
+                    <h3 class="font-bold text-xl mb-2">✨ EXPERIENCIA ÚNICA</h3>
+                    <p>Un cumpleaños que recordarán durante años y del que todos hablarán.</p>
+                </div>
+                 <div class="bg-[#F07167] text-white rounded-lg shadow-lg p-6">
+                    <h3 class="font-bold text-xl mb-2">🧠 APRENDIZAJE DIVERTIDO</h3>
+                    <p>Desarrollan lógica, creatividad y trabajo en equipo casi sin darse cuenta.</p>
+                </div>
+                 <div class="bg-[#FED9B7] text-gray-800 rounded-lg shadow-lg p-6">
+                    <h3 class="font-bold text-xl mb-2">👨‍👩‍👧‍👦 GRUPOS REDUCIDOS</h3>
+                    <p>Garantizamos atención personalizada para que todos participen al máximo.</p>
+                </div>
+                 <div class="bg-white text-gray-800 rounded-lg shadow-lg p-6 border-2 border-[#0081A7]">
+                    <h3 class="font-bold text-xl mb-2">👍 TODO ORGANIZADO</h3>
+                    <p>Olvídate del estrés. ¡Solo tienes que traer al protagonista y las ganas de divertirse!</p>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer class="gradient-bg text-white mt-12 p-10 text-center">
+        <h2 class="text-3xl font-bold mb-4">¿Listo para Celebrar el Mejor Cumpleaños de Ferrol?</h2>
+        <p class="mb-6">Las plazas son limitadas, ¡no te quedes sin tu fecha!</p>
+        <a href="https://bitkids.es/cumpleanos-en-ferrol-robotica-programacion-y-escape-room-para-un-dia-inolvidable/" target="_blank" class="bg-[#F07167] text-white font-bold py-3 px-8 rounded-full text-lg hover:bg-white hover:text-[#F07167] transition-colors duration-300 shadow-lg">¡RESERVA AHORA!</a>
+        <div class="mt-8 text-sm">
+            <p>bitkids.es</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const ctx = document.getElementById('popularidadChart').getContext('2d');
+            const popularidadChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['Robótica con LEGO®', 'Escape Room Digital', 'Programación de Videojuegos'],
+                    datasets: [{
+                        label: 'Popularidad de Fiestas',
+                        data: [45, 35, 20],
+                        backgroundColor: [
+                            '#00AFB9',
+                            '#FED9B7',
+                            '#F07167'
+                        ],
+                        borderColor: '#FDFCDC',
+                        borderWidth: 4,
+                        hoverOffset: 10
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                color: '#374151',
+                                font: {
+                                    size: 14,
+                                    family: "'Poppins', sans-serif"
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                title: function(tooltipItems) {
+                                    const item = tooltipItems[0];
+                                    let label = item.chart.data.labels[item.dataIndex];
+                                    if (Array.isArray(label)) {
+                                      return label.join(' ');
+                                    } else {
+                                      return label;
+                                    }
+                                }
+                            },
+                            bodyFont: {
+                                size: 14,
+                                family: "'Poppins', sans-serif"
+                            },
+                            titleFont: {
+                                size: 16,
+                                family: "'Poppins', sans-serif"
+                            },
+                            padding: 12,
+                            cornerRadius: 8,
+                            displayColors: false,
+                        }
+                    }
+                }
+            });
+        });
+    </script>
+</body>
+</html>
+
